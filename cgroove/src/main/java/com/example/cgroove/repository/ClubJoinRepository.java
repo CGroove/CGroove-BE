@@ -16,6 +16,8 @@ import java.util.Optional;
 public interface ClubJoinRepository extends JpaRepository<ClubJoin, Long> , ClubJoinRepositoryCustom {
     Optional<ClubJoin> findByUser_UserIdAndClub_ClubId(Long userId, Long clubId);
 
+    boolean existsByUser_UserIdAndClub_ClubIdAndStatus(Long userId, Long clubId, ClubJoinStatus status);
+
     @Query("SELECT cj.club.clubId FROM ClubJoin cj WHERE cj.user.userId = :userId AND cj.status = :status")
     List<Long> findClubIdsByUserIdAndStatus(@Param("userId") Long userId, @Param("status") ClubJoinStatus status);
 

@@ -183,4 +183,22 @@ class ClubAuthServiceTest {
         assertThat(result).hasSize(3);
         assertThat(result).containsExactly(10L, 20L, 30L);
     }
+
+    @Test
+    @DisplayName("ACTIVE 멤버 확인 성공")
+    void validateActiveMember_Success() {
+        given(clubJoinRepository.existsByUser_UserIdAndClub_ClubIdAndStatus(1L, 10L, ClubJoinStatus.ACTIVE))
+                .willReturn(true);
+
+        assertDoesNotThrow(() -> clubAuthService.validateActiveMember(1L, 10L));
+    }
+
+    @Test
+    @DisplayName("ACTIVE 멤버 확인 실패 - 미가입 · 가입 대기 등")
+    void validateActiveMember_Fail_NotActive() {
+        given(clubJoinRepository.existsByUser_UserIdAndClub_ClubIdAndStatus(1L, 10L, ClubJoinStatus.ACTIVE))
+                .willReturn(false);
+
+        assertThrows(AccessDeniedException.class, () -> clubAuthService.validateActiveMember(1L, 10L));
+    }
 }
