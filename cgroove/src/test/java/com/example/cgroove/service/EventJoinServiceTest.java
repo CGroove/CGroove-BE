@@ -99,8 +99,8 @@ class EventJoinServiceTest {
     }
 
     @Test
-    @DisplayName("행사 신청 성공 - 거절 당했던 유저 재신청")
-    void applyEvent_Success_Rejected() {
+    @DisplayName("행사 신청 실패 - 주최자에게 거절당한 유저는 재신청 불가 (403)")
+    void applyEvent_Fail_Rejected() {
         // given
         Long userId = 1L;
         Long eventId = 100L;
@@ -113,15 +113,10 @@ class EventJoinServiceTest {
                 .willReturn(Optional.of(existingJoin));
         given(eventRepository.findWithLockByEventId(eventId))
                 .willReturn(Optional.of(event));
-        given(eventJoinRepository.countByEvent_EventIdAndStatus(eventId, EventJoinStatus.CONFIRMED))
-                .willReturn(10L);
 
-        // when
-        EventJoinResponse response = eventJoinService.applyEvent(userId, eventId);
-
-        // then
-        assertThat(response.status()).isEqualTo(EventJoinStatus.CONFIRMED.name());
-        assertThat(existingJoin.getStatus()).isEqualTo(EventJoinStatus.CONFIRMED);
+        // when & then
+        assertThrows(AccessDeniedException.class, () -> eventJoinService.applyEvent(userId, eventId));
+        assertThat(existingJoin.getStatus()).isEqualTo(EventJoinStatus.REJECTED);
         verify(eventJoinRepository, times(0)).save(any(EventJoin.class));
     }
 

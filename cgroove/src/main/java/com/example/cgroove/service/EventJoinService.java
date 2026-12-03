@@ -37,9 +37,13 @@ public class EventJoinService {
                 .findByParticipant_UserIdAndEvent_EventId(userId, eventId)
                 .orElse(null);
 
+        // 재신청 규칙: CANCELED(본인 취소)만 허용, REJECTED(주최자 거절)는 우회 방지를 위해 차단
         if (existingJoin != null) {
             if (existingJoin.getStatus() == EventJoinStatus.CONFIRMED) {
                 throw new ConflictException("이미 신청이 완료된 행사입니다.");
+            }
+            if (existingJoin.getStatus() == EventJoinStatus.REJECTED) {
+                throw new AccessDeniedException("주최자가 거절한 행사에는 다시 신청할 수 없습니다.");
             }
         }
 
