@@ -2,6 +2,9 @@
 # 실행: ./gradlew bootRun 또는 IDE에서 실행 (기본 프로필)
 
 spring:
+  # 로컬 비밀값(jwt.secret 등)은 git 미추적 파일에서 읽음 → application-secret.example.yml 참고
+  config:
+    import: optional:file:./application-secret.yml
   datasource:
     url: jdbc:mysql://localhost:3306/cgroove-db
     username: root
@@ -18,9 +21,6 @@ spring:
 
 server:
   port: 8080
-
-jwt:
-  secret: dGVzdF9zZWNyZXRfa2V5X2Zvcl9sb2NhbF9kZXZlbG9wbWVudF9wdXJwb3NlX29ubHlfdGVzdA==
 
 cors:
   allowed-origins: http://localhost:5173,http://127.0.0.1:5173

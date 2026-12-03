@@ -68,3 +68,5 @@ test-results/
 
 ### 개발 정리 문서 ###
 /docs
+### 로컬 비밀값 (예시는 application-secret.example.yml) ###
+application-secret.yml
