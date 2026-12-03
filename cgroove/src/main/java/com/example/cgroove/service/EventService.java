@@ -58,6 +58,7 @@ public class EventService {
                 throw new InvalidRequestException("공개 범위가 CLUB일 경우 clubId가 필요합니다.");
             }
             club = clubAuthService.findByClubId(clubId);
+            clubAuthService.validateActiveMember(userId, clubId);
         }
 
         Event event = Event.builder()
@@ -83,6 +84,9 @@ public class EventService {
     @Transactional
     public EventResponse getEvent(Long eventId, Long userId) {
         Event event = getActiveEvent(eventId);
+        if (event.getScope() == Scope.CLUB) {
+            clubAuthService.validateActiveMember(userId, event.getClub().getClubId());
+        }
         eventRepository.updateViewCount(eventId);
 
         boolean isLiked = userId != null && eventLikeRepository.existsByEventEventIdAndUserUserId(eventId, userId);

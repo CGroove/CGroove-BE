@@ -50,6 +50,7 @@ public class PostService {
                 throw new InvalidRequestException("공개 범위가 CLUB일 경우 clubId가 필요합니다.");
             }
             club = clubAuthService.findByClubId(clubId);
+            clubAuthService.validateActiveMember(userId, clubId);
         }
 
         Post post = Post.builder()
@@ -68,6 +69,9 @@ public class PostService {
     @Transactional
     public PostResponse getPost(Long postId, Long userId) {
         Post post = getActivePost(postId);
+        if (post.getScope() == Scope.CLUB) {
+            clubAuthService.validateActiveMember(userId, post.getClub().getClubId());
+        }
         postRepository.updateViewCount(postId);
 
         boolean isLiked = userId != null && postLikeRepository.existsByPostPostIdAndUserUserId(postId, userId);

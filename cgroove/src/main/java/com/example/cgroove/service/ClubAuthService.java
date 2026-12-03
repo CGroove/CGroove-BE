@@ -37,6 +37,13 @@ public class ClubAuthService {
         }
     }
 
+    // CLUB 범위 게시글 · 행사 작성/상세 조회: 가입 승인된(ACTIVE) 멤버만 허용
+    public void validateActiveMember(Long userId, Long clubId) {
+        if (!clubJoinRepository.existsByUser_UserIdAndClub_ClubIdAndStatus(userId, clubId, ClubJoinStatus.ACTIVE)) {
+            throw new AccessDeniedException("동아리 멤버만 접근할 수 있습니다");
+        }
+    }
+
     public Club findByClubId(Long clubId) {
         return clubRepository.findById(clubId)
                 .orElseThrow(() -> new NotFoundException("클럽을 찾을 수 없습니다"));
