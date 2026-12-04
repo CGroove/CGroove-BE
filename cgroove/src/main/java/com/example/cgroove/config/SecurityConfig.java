@@ -49,7 +49,7 @@ public class SecurityConfig {
                                 "/api/uploads/**",
                                 "/uploads/**",
                                 "/swagger-ui/**",
-                                "/actuator/**",
+                                "/actuator/health", // 메트릭 · prometheus는 인증 필요 (2026-12-04)
                                 "/v3/api-docs/**"
                         ).permitAll()
                         .anyRequest().authenticated() // 나머지는 인증 필요
