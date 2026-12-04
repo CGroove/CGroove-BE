@@ -39,6 +39,8 @@ cors:
 springdoc:
   swagger-ui:
     enabled: false  # 운영에서 Swagger UI 비활성화
+  api-docs:
+    enabled: false  # 운영에서 API 명세 JSON(/v3/api-docs)도 비활성화 (2026-12-04)
 
 logging:
   level:
